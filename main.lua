@@ -1,0 +1,82 @@
+function love.load()
+    speed = 0      
+    maxSpeed = 400
+    x = 300
+    y = 200
+    playerImage = love.graphics.newImage("sh.png")
+    boxW = playerImage:getWidth()
+    boxH = playerImage:getHeight()
+    facing = 1
+    bckImage = love.graphics.newImage("ggez.png")
+    movex = 0
+    movey = 0
+    yesp = 200
+end
+
+function love.update(dt)
+    local dx = 0
+    local dy = 0
+    local i = 0
+
+    if love.keyboard.isDown("right") or love.keyboard.isDown("d") then 
+        dx = dx + 1
+        facing = 1
+        i = i+1
+    end
+    if love.keyboard.isDown("left") or love.keyboard.isDown("a") then 
+        dx = dx - 1
+        facing = -1 
+        i = i+1
+    end
+    if love.keyboard.isDown("down") or love.keyboard.isDown("s") then 
+    dy = dy + 1
+    i = i + 1
+     end
+    if love.keyboard.isDown("up") or love.keyboard.isDown("w") then 
+    dy = dy - 1 
+    i = i + 1
+    end
+    if love.keyboard.isDown("e") then maxSpeed = maxSpeed + 50 * dt end
+    if love.keyboard.isDown("q") then maxSpeed = maxSpeed - 50 * dt end
+    if love.keyboard.isDown("z") then yesp = yesp + 200 * dt end 
+    if love.keyboard.isDown("x") then yesp = yesp - 200 * dt end
+    if yesp < 0 then yesp = 0 end
+    if maxSpeed < 0 then maxSpeed = 0 end
+
+    local len = math.sqrt(dx*dx + dy*dy)
+    if len > 0 then
+        dx = dx / len
+        dy = dy / len
+    end 
+    if len > 0 then
+    movex = dx
+    movey = dy
+    end
+    
+    if i > 0 then speed = speed + yesp * dt
+    if speed > maxSpeed then speed = maxSpeed end
+    end
+    if i == 0 then speed = speed - 400 * dt
+    if speed < 0 then speed = 0 end
+    end
+
+    x = x + movex * speed * dt
+    y = y + movey * speed * dt
+
+    x = math.max(0, math.min(x, love.graphics.getWidth()  - boxW))
+    y = math.max(0, math.min(y, love.graphics.getHeight() - boxH))
+end
+
+function love.draw()
+    local bgX = -x * 0.2
+    local bgY = -y * 0.2
+    love.graphics.draw(bckImage, bgX, bgY, 0, 4, 4)
+    love.graphics.print("Speed: " .. math.floor(speed), 10, 10)
+    love.graphics.print("max speed: " .. math.floor(maxSpeed),600,10)
+    love.graphics.print("acceleration: " .. math.floor(yesp),400,10)
+    local drawX = x
+    if facing == -1 then
+        drawX = x + boxW 
+    end
+    love.graphics.draw(playerImage, drawX, y, 0, facing, 1)
+end
