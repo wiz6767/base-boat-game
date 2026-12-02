@@ -2,7 +2,8 @@
 the base game that is moddifiable it is a game made with love2d fraamework and can be changed to have any wrap to make it different
 
 <img width="810" height="634" alt="bt" src="https://github.com/user-attachments/assets/6a7e16fe-7184-4c9a-881c-8cb008331ad0" />
-this is what it should look like without chanes
+
+this is what it should look like without changes
 
 
 === BOAT GAME DOCUMENTATION ===
