@@ -1,7 +1,7 @@
 # base-boat-game
 the base game that is moddifiable it is a game made with love2d fraamework and can be changed to have any wrap to make it different
 
-<img width="810" height="634" alt="bt" src="https://github.com/user-attachments/assets/6a7e16fe-7184-4c9a-881c-8cb008331ad0" />
+<img width="810" height="634" alt="yeppy" src="https://github.com/user-attachments/assets/3047ad10-98d5-4362-a08a-36fd0249f20c" />
 
 this is what it should look like without changes
 
@@ -34,7 +34,8 @@ this is what it should look like without changes
 - x          : The X coordinate where the player is located (used for hitboxes).
 - y          : The Y coordinate where the player is located (used for hitboxes).
 - playerImage: The sprite loaded for the player.
-- yesp       : The speed which the main character/object will accelerate
+- accel      : The speed which the main character/object will accelerate
+- decell     : The speed of which the boat slows down
 
 6.LASTLY
-- HAVE FUN
+- keep it fun
